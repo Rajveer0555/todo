@@ -64,58 +64,31 @@ class _ToDoState extends State<ToDo> {
     return SafeArea(
       child: Center(
         child: Scaffold(
-          backgroundColor: Colors.white,
+          appBar: AppBar(
+            backgroundColor: Colors.black,
+            centerTitle: true,
+            title: Text(
+              'To-Do',
+              style: TextStyle(
+                  color: Colors.lightGreenAccent,
+                  fontSize: 38,
+                  fontWeight: FontWeight.w900),
+            ),
+            actions: [
+              IconButton(
+                onPressed: () {
+                  Navigator.push(context,
+                      MaterialPageRoute(builder: (context) => HistoryScreen()));
+                },
+                icon: const Icon(Icons.history),
+                iconSize: 30,
+                color: Colors.white,
+              ),
+            ],
+          ),
+          backgroundColor: Colors.black,
           body: Column(
             children: [
-              Row(
-                children: [
-                  Container(
-                    decoration: BoxDecoration(
-                      color: Colors.black,
-                      borderRadius: const BorderRadius.only(
-                        bottomLeft: Radius.circular(20),
-                        bottomRight: Radius.circular(20),
-                      ),
-                    ),
-                    height: 80,
-                    width: MediaQuery.of(context).size.width * 0.9999,
-                    child: Column(
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.only(top: 15),
-                          child: Row(
-                            children: [
-                              SizedBox(
-                                width: 20,
-                              ),
-                              Text(
-                                'Hii, ${widget.name}',
-                                style: GoogleFonts.poppins(
-                                  color: Colors.white,
-                                  fontSize: 25,
-                                  fontWeight: FontWeight.w400,
-                                ),
-                              ),
-                              Spacer(),
-                              Padding(
-                                padding: const EdgeInsets.only(right: 10),
-                                child: IconButton(
-                                  onPressed: () {
-                                    Navigator.push(context, MaterialPageRoute(builder: (context) => HistoryScreen()));
-                                  },
-                                  icon: const Icon(Icons.history),
-                                  iconSize: 30,
-                                  color: Colors.white,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
               SizedBox(
                 height: 15,
               ),
@@ -130,7 +103,7 @@ class _ToDoState extends State<ToDo> {
                         style: TextStyle(
                             fontSize: 30,
                             fontWeight: FontWeight.w900,
-                            color: Colors.black),
+                            color: Colors.white),
                       ),
                     ),
                   ),
@@ -181,12 +154,13 @@ class _ToDoState extends State<ToDo> {
                     },
                     style: ElevatedButton.styleFrom(
                       fixedSize: const Size(200, 55),
-                      backgroundColor: Colors.black,
+                      backgroundColor: Colors.lightGreenAccent,
                     ),
                     child: Text(
                       'Submit',
                       style: GoogleFonts.poppins(
-                        color: Colors.white,
+                        fontSize: 20,
+                        color: Colors.black,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -206,7 +180,7 @@ class _ToDoState extends State<ToDo> {
                     },
                     icon: const Icon(
                       Icons.add_circle_outlined,
-                      color: Colors.black,
+                      color: Colors.lightGreenAccent,
                       size: 55,
                     ),
                   ),

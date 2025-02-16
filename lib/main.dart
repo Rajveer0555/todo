@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:todo/pages/history.dart';
-import 'package:todo/pages/intro_page.dart';
 import 'package:todo/pages/splash_screen.dart';
 import 'package:todo/pages/todo.dart';
 import 'package:todo/pages/routes.dart';

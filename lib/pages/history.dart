@@ -10,7 +10,7 @@ class HistoryScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: Colors.black,
       body: Center(
         child: SafeArea(
           child: Column(
@@ -29,7 +29,7 @@ class HistoryScreen extends StatelessWidget {
                           Center(
                             child: CircleAvatar(
                               radius: 25,
-                              backgroundColor: Colors.white,
+                              backgroundColor: Colors.lightGreenAccent,
                             ),
                           ),
                           Center(
@@ -54,13 +54,13 @@ class HistoryScreen extends StatelessWidget {
                         ],
                       ),
                       SizedBox(
-                        width: 60,
+                        width: 90,
                       ),
                       Text(
                         "History",
                         style: GoogleFonts.poppins(
-                            color: Colors.white,
-                            fontSize: 28,
+                            color: Colors.lightGreenAccent,
+                            fontSize: 30,
                             fontWeight: FontWeight.w600),
                       )
                     ],
@@ -75,36 +75,36 @@ class HistoryScreen extends StatelessWidget {
                 child: SizedBox(
                   height: 90,
                   width: MediaQuery.of(context).size.width * 0.9999,
-                  child: Card(
-                    color: Colors.black,
-                    child: Align(
-                      alignment: Alignment.centerLeft,
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceAround,
-                        children: [
-                          Text(
-                            "ToDo-list of Yesterday",
-                            style: GoogleFonts.poppins(
-                                color: Colors.white,
-                                fontSize: 18,
-                                fontWeight: FontWeight.w600),
-                          ),
-                          IconButton(
-                            onPressed: () {
-                              showDialog(
-                                context: context,
-                                builder: (context) {
-                                  return History();
-                                },
-                              );
-                            },
-                            icon: Icon(
-                              Icons.expand_circle_down_rounded,
-                              color: Colors.white,
-                              size: 30,
+                  child: InkWell(
+                    onTap: () {
+                      showDialog(
+                        context: context,
+                        builder: (context) {
+                          return History();
+                        },
+                      );
+                    },
+                    child: Card(
+                      color: Colors.white,
+                      child: Align(
+                        alignment: Alignment.centerLeft,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceAround,
+                          children: [
+                            Text(
+                              "ToDo-list of Yesterday",
+                              style: GoogleFonts.poppins(
+                                  color: Colors.black,
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.w600),
                             ),
-                          )
-                        ],
+                            Icon(
+                              Icons.expand_circle_down_rounded,
+                              color: Colors.black,
+                              size: 40,
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ),

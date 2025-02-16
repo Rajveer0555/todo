@@ -20,9 +20,9 @@ class ToDoTile extends StatelessWidget {
     return Container(
       height: 80,
       decoration: BoxDecoration(
-          color: Colors.white, borderRadius: BorderRadius.circular(12)),
+          color: Colors.black, borderRadius: BorderRadius.circular(12)),
       child: Padding(
-        padding: EdgeInsets.only(left: 20, right: 20),
+        padding: EdgeInsets.only(left: 15, right: 10),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -30,14 +30,14 @@ class ToDoTile extends StatelessWidget {
               taskname,
               style: TextStyle(
                 fontSize: 18,
-                color: taskCompleted ? Colors.black12: Colors.black,
+                color: taskCompleted ? Colors.white54: Colors.white,
               ),
             ),
             Checkbox(
               checkColor: Colors.black,
               value: taskCompleted,
               onChanged: onChanged,
-              activeColor: Colors.white,
+              activeColor: Colors.lightGreenAccent,
             ),
           ],
         ),

@@ -15,7 +15,7 @@ class DialogBox extends StatelessWidget {
     return AlertDialog(
       backgroundColor: Colors.white,
       content: SizedBox(
-        height: 165,
+        height: 150,
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
@@ -34,7 +34,6 @@ class DialogBox extends StatelessWidget {
                   labelText: 'Add new task',
                   enabledBorder: OutlineInputBorder(),
                 ),
-                // Validator function to check for at least 1 character
                 validator: (value) {
                   if (value == null || value.isEmpty) {
                     return 'Please enter a task';
@@ -43,13 +42,11 @@ class DialogBox extends StatelessWidget {
                 },
               ),
             ),
-            SizedBox(
-              height: 20,
-            ),
+            Spacer(),
             Row(
               children: [
                 SizedBox(
-                  width: 160,
+                  width: 152,
                 ),
                 // Update onPressed to validate before calling onSave
                 MyButton(

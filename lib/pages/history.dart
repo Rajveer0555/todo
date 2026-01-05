@@ -1,11 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:todo/pages/routes.dart';
-import 'package:todo/pages/todo.dart';
-import 'package:todo/utils/alert_history.dart';
+import 'package:intl/intl.dart';  // For formatting dates
 
 class HistoryScreen extends StatelessWidget {
-  const HistoryScreen({super.key});
+  final List tasks;
+
+  const HistoryScreen({super.key, required this.tasks});
+
+  // Method to get yesterday's date as a formatted string
+  String getYesterdayDate() {
+    final DateTime now = DateTime.now();
+    final DateTime yesterday = now.subtract(Duration(days: 1));
+    return DateFormat('MMMM dd, yyyy').format(yesterday);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -35,76 +42,105 @@ class HistoryScreen extends StatelessWidget {
                           Center(
                             child: IconButton(
                               onPressed: () {
-                                Navigator.of(context).pushReplacement(
-                                  MaterialPageRoute(
-                                    builder: (context) => ToDo(
-                                      name: '',
-                                    ),
-                                  ),
-                                );
+                                Navigator.of(context).pop();
                               },
                               icon: Icon(
-                                weight: 5,
                                 Icons.arrow_back_ios_new_rounded,
                                 size: 30,
                                 color: Colors.black,
                               ),
                             ),
-                          )
+                          ),
                         ],
                       ),
                       SizedBox(
-                        width: 90,
+                        width: 70,
                       ),
-                      Text(
-                        "History",
-                        style: GoogleFonts.poppins(
-                            color: Colors.lightGreenAccent,
-                            fontSize: 30,
-                            fontWeight: FontWeight.w600),
-                      )
+                      Center(
+                        child: Text(
+                          "History",
+                          style: GoogleFonts.poppins(
+                              color: Colors.lightGreenAccent,
+                              fontSize: 30,
+                              fontWeight: FontWeight.w600),
+                        ),
+                      ),
                     ],
                   ),
                 ),
               ),
-              SizedBox(
-                height: 15,
-              ),
+              SizedBox(height: 15),
               Padding(
-                padding: const EdgeInsets.only(left: 10, right: 10),
-                child: SizedBox(
-                  height: 90,
-                  width: MediaQuery.of(context).size.width * 0.9999,
-                  child: InkWell(
-                    onTap: () {
-                      showDialog(
-                        context: context,
-                        builder: (context) {
-                          return History();
-                        },
-                      );
-                    },
-                    child: Card(
-                      color: Colors.white,
-                      child: Align(
-                        alignment: Alignment.centerLeft,
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceAround,
-                          children: [
-                            Text(
-                              "ToDo-list of Yesterday",
-                              style: GoogleFonts.poppins(
-                                  color: Colors.black,
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.w600),
+                padding: const EdgeInsets.symmetric(horizontal: 10.0),
+                child: GestureDetector(
+                  onTap: () {
+                    // When the card is tapped, show the tasks in an alert box
+                    showDialog(
+                      context: context,
+                      builder: (context) {
+                        return AlertDialog(
+                          title: Text("ToDo list of ${getYesterdayDate()}",style: TextStyle(fontSize: 14),),
+                          content: Container(
+                            width: double.maxFinite,
+                            child: ListView.builder(
+                              shrinkWrap: true,
+                              itemCount: tasks.length,
+                              itemBuilder: (context, index) {
+                                return ListTile(
+                                  title: Text(
+                                    tasks[index][0],
+                                    style: GoogleFonts.poppins(
+                                      fontSize: 18,
+                                      fontWeight: FontWeight.w600,
+                                      color: tasks[index][1]
+                                          ? Colors.green
+                                          : Colors.red,
+                                    ),
+                                  ),
+                                  trailing: Icon(
+                                    tasks[index][1]
+                                        ? Icons.check
+                                        : Icons.close,
+                                    color: tasks[index][1]
+                                        ? Colors.green
+                                        : Colors.red,
+                                  ),
+                                );
+                              },
                             ),
-                            Icon(
-                              Icons.expand_circle_down_rounded,
-                              color: Colors.black,
-                              size: 40,
+                          ),
+                          actions: [
+                            TextButton(
+                              onPressed: () {
+                                Navigator.of(context).pop();
+                              },
+                              child: Text("Close"),
                             ),
                           ],
-                        ),
+                        );
+                      },
+                    );
+                  },
+                  child: Card(
+                    color: Colors.white,
+                    child: Padding(
+                      padding: const EdgeInsets.all(15.0),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            "ToDo list of ${getYesterdayDate()}",
+                            style: GoogleFonts.poppins(
+                                color: Colors.black,
+                                fontSize: 18,
+                                fontWeight: FontWeight.w600),
+                          ),
+                          Icon(
+                            Icons.expand_circle_down_rounded,
+                            color: Colors.black,
+                            size: 40,
+                          ),
+                        ],
                       ),
                     ),
                   ),

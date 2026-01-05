@@ -28,7 +28,7 @@ class MyApp extends StatelessWidget {
       routes: {
         Routes.splashscreen: (context) => const SplashScreen(),  // Set the splash screen route
         Routes.todo: (context) => ToDo(name: '',),  // Set ToDo route
-        Routes.history: (context) => const HistoryScreen(),  // Set History route
+        Routes.history: (context) => const HistoryScreen(tasks: [],),  // Set History route
       },
     );
   }

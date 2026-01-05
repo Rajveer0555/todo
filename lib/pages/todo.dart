@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hive_flutter/hive_flutter.dart';
-
 import 'package:todo/data/database.dart';
 import 'package:todo/pages/history.dart';
 import 'package:todo/utils/dialog_box.dart';
@@ -77,8 +76,13 @@ class _ToDoState extends State<ToDo> {
             actions: [
               IconButton(
                 onPressed: () {
-                  Navigator.push(context,
-                      MaterialPageRoute(builder: (context) => HistoryScreen()));
+                  // Navigate to the History screen and pass the task list
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => HistoryScreen(tasks: db.toDoList),
+                    ),
+                  );
                 },
                 icon: const Icon(Icons.history),
                 iconSize: 30,
@@ -97,14 +101,12 @@ class _ToDoState extends State<ToDo> {
                 children: [
                   Padding(
                     padding: EdgeInsets.only(left: 10),
-                    child: Center(
-                      child: Text(
-                        'Task list',
-                        style: TextStyle(
-                            fontSize: 30,
-                            fontWeight: FontWeight.w900,
-                            color: Colors.white),
-                      ),
+                    child: Text(
+                      'Task list',
+                      style: TextStyle(
+                          fontSize: 24,
+                          fontWeight: FontWeight.w900,
+                          color: Colors.white),
                     ),
                   ),
                 ],
@@ -125,7 +127,8 @@ class _ToDoState extends State<ToDo> {
                               deleteTask(index);
                             },
                             icon: Icons.delete_outline,
-                            backgroundColor: Colors.redAccent.shade400,
+                            foregroundColor: Colors.black,
+                            backgroundColor: Colors.red,
                             borderRadius: BorderRadius.circular(20),
                           ),
                         ],
@@ -159,7 +162,7 @@ class _ToDoState extends State<ToDo> {
                     child: Text(
                       'Submit',
                       style: GoogleFonts.poppins(
-                        fontSize: 20,
+                        fontSize: 18,
                         color: Colors.black,
                         fontWeight: FontWeight.bold,
                       ),
@@ -181,7 +184,7 @@ class _ToDoState extends State<ToDo> {
                     icon: const Icon(
                       Icons.add_circle_outlined,
                       color: Colors.lightGreenAccent,
-                      size: 55,
+                      size: 65,
                     ),
                   ),
                 ],
